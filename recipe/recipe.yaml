@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: rerun-sdk
-  version: "0.44.0"
+  version: "0.45.0"
   build_number: 0
 
 package:
@@ -11,7 +11,7 @@ package:
 
 source:
   url: https://github.com/rerun-io/rerun/archive/refs/tags/${{ version }}.tar.gz
-  sha256: c861f6fd2c2d558b16da6a070f79174a7f967a0b1968d7fabe2b445c9a00321b
+  sha256: f8079799722e1bf362d57ff8676b142fd54fcf8980a0050b5ef92b83a1f7b3bf
 
 build:
   number: ${{ build_number }}
