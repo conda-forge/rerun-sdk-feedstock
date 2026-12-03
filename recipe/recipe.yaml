@@ -79,9 +79,9 @@ requirements:
     - llvm-tools
     # Needed to provide protoc for Lance.
     - libprotobuf
-    # gilrs uses libudev-sys on Linux, whose build script calls pkg-config.
+    # gilrs uses libudev-sys on Linux, whose build script calls pkg-config (provided by pkgconf)
     - if: linux
-      then: pkg-config
+      then: pkgconf
   host:
     - anywidget
     - hatch
