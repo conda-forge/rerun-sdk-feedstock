@@ -102,7 +102,7 @@ requirements:
     - anywidget
     - jupyter-ui-poll
     - ipykernel !=7.0.*
-    - numpy >=2
+    - numpy >=1.26
     - pillow >=8.0.0
     - psutil >=7.0
     - pyarrow >=18.0.0
