@@ -134,6 +134,13 @@ tests:
         - if: is_abi3
           then: ${{ python_min }}.*
         - "*"
+  # PyPI allows numpy 1.26, so the package must install and work with it too.
+  - requirements:
+      run:
+        - python ${{ python_min }}.*
+        - numpy 1.26.*
+    script:
+      - python -c "import numpy, rerun as rr; assert numpy.__version__.startswith('1.26.'); rr.Points3D(numpy.zeros((3, 3)))"
   - if: is_abi3
     then:
       requirements:
