@@ -101,18 +101,19 @@ requirements:
     - attrs >=23.1.0
     - anywidget
     - jupyter-ui-poll
-    - ipykernel !=7.0.*
     - numpy >=1.26
     - pillow >=8.0.0
     - psutil >=7.0
     - pyarrow >=18.0.0
     - typing_extensions >=4.5
-
-  # TODO(jleibs): It would be useful to add this constraint, but it currently
-  # makes the test environment unsatisfiable.
-  #
-  # run_constraints:
-  #   - __glibc >=2.27
+  run_constraints:
+    # The bundled rerun_notebook does not import ipykernel, and Jupyter's
+    # default Python kernel already brings it. ipykernel 7.0.x cannot send
+    # display data from another thread, so rerun-notebook on PyPI rejects it.
+    - ipykernel !=7.0.*
+    # TODO(jleibs): It would be useful to add this constraint, but it currently
+    # makes the test environment unsatisfiable.
+    # - __glibc >=2.27
 
 tests:
   - script:
