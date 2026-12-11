@@ -1,17 +1,23 @@
+DOCKER_PLATFORM:
+- linux/amd64
 c_compiler:
-- vs
+- gcc
 c_compiler_version:
-- '2022'
+- '15'
 c_stdlib:
-- vs
+- sysroot
+c_stdlib_version:
+- '2.17'
 channel_sources:
 - conda-forge
 channel_targets:
 - conda-forge main
 cxx_compiler:
-- vs
+- gxx
 cxx_compiler_version:
-- '2022'
+- '15'
+docker_image:
+- quay.io/condaforge/linux-anvil-x86_64:alma10
 is_abi3:
 - true
 is_python_min:
@@ -23,15 +29,17 @@ pin_run_as_build:
     min_pin: x.x
     max_pin: x.x
 python:
-- 3.11.* *_cpython
+- 3.10.* *_cpython
 python_min:
-- '3.11'
+- '3.10'
 rust_compiler:
 - rust
 rust_compiler_version:
 - 1.98.1
 target_platform:
-- win-64
+- linux-64
 zip_keys:
+- - c_compiler_version
+  - cxx_compiler_version
 - - python
   - is_python_min
