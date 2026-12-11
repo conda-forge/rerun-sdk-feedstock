@@ -7,3 +7,13 @@ MACOSX_SDK_VERSION:        # [osx]
 # Use the same version specified in https://github.com/rerun-io/rerun/blob/0.41.0/rust-toolchain#L12
 rust_compiler_version:
   - 1.98.1
+
+# rerun-sdk supports Python 3.10 (pyo3 `abi3-py310`), but conda-forge's global
+# minimum is 3.11. The single abi3 package is built with the oldest Python, so
+# these overrides make it install on 3.10 too, like the PyPI wheel.
+python_min:
+  - "3.10"
+python:
+  - 3.10.* *_cpython
+is_python_min:
+  - true
