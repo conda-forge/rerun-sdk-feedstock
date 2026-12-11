@@ -3,7 +3,7 @@ schema_version: 1
 context:
   name: rerun-sdk
   version: "0.46.0"
-  build_number: 0
+  build_number: 1
 
 package:
   name: ${{ name|lower }}
@@ -101,18 +101,19 @@ requirements:
     - attrs >=23.1.0
     - anywidget
     - jupyter-ui-poll
-    - ipykernel !=7.0.*
-    - numpy >=2
+    - numpy >=1.26
     - pillow >=8.0.0
-    - psutil >=7.0
+    - psutil >=5.9
     - pyarrow >=18.0.0
     - typing_extensions >=4.5
-
-  # TODO(jleibs): It would be useful to add this constraint, but it currently
-  # makes the test environment unsatisfiable.
-  #
-  # run_constraints:
-  #   - __glibc >=2.27
+  run_constraints:
+    # The bundled rerun_notebook does not import ipykernel, and Jupyter's
+    # default Python kernel already brings it. ipykernel 7.0.x cannot send
+    # display data from another thread, so rerun-notebook on PyPI rejects it.
+    - ipykernel !=7.0.*
+    # TODO(jleibs): It would be useful to add this constraint, but it currently
+    # makes the test environment unsatisfiable.
+    # - __glibc >=2.27
 
 tests:
   - script:
@@ -133,6 +134,13 @@ tests:
         - if: is_abi3
           then: ${{ python_min }}.*
         - "*"
+  # PyPI allows numpy 1.26, so the package must install and work with it too.
+  - requirements:
+      run:
+        - python ${{ python_min }}.*
+        - numpy 1.26.*
+    script:
+      - python -c "import numpy, rerun as rr; assert numpy.__version__.startswith('1.26.'); rr.Points3D(numpy.zeros((3, 3)))"
   - if: is_abi3
     then:
       requirements:
