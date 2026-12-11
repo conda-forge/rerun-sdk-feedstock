@@ -1,0 +1,17 @@
+--- a/scripts/build_web_viewer.py
++++ b/scripts/build_web_viewer.py
+@@ -9,9 +9,13 @@
+ import subprocess
+ import sys
+ import time
+-import tomllib
+ from pathlib import Path
+ 
++try:
++    import tomllib
++except ModuleNotFoundError:  # Python 3.10, which this feedstock builds with
++    import tomli as tomllib
++
+ WORKSPACE_ROOT = Path(__file__).resolve().parent.parent
+ CRATE_NAME = "re_viewer"
+ DEFAULT_OUT_DIR = WORKSPACE_ROOT / "crates" / "top" / "re_web_viewer_server" / "web_viewer"
