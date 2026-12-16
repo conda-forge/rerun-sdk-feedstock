@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: rerun-sdk
-  version: "0.46.1"
+  version: "0.47.0"
   build_number: 0
 
 package:
@@ -11,7 +11,7 @@ package:
 
 source:
   url: https://github.com/rerun-io/rerun/archive/refs/tags/${{ version }}.tar.gz
-  sha256: 5cfb78fbb305bf0a41237342626995940e1e213ba60f3eb6e5d5b457fb7a0c51
+  sha256: f7f357354cee30153cce833c15b7272b42a931a4bf5e46775f08c17ee8a239d8
   patches:
     # scripts/build_web_viewer.py imports tomllib, which Python 3.10 lacks.
     - build-web-viewer-tomli.patch
